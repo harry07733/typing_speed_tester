@@ -1,6 +1,6 @@
 let quoteDisplayEl = document.getElementById("quoteDisplay");
 let timerEl = document.getElementById("timer");
-let quoteInputEl = document.getElementById("quoteInput");
+let quoteInputEl = document.getElementById("quoteInput"); // Textarea
 let submitBtnEl = document.getElementById("submitBtn");
 let resetBtnEl = document.getElementById("resetBtn");
 let resultEl = document.getElementById("result");
@@ -29,11 +29,11 @@ fetch(requestURL, options)
 });
 
 submitBtnEl.addEventListener("click", function(event) {
-    if(quoteInputEl.value === quote){
+    if(quoteInputEl.value.trim() === quote){
         clearInterval(uniqueId);
         resultEl.textContent = "You typed in " + count_timer + " seconds";
     }
-    else if(quoteInputEl.value !== quote){
+    else if(quoteInputEl.value.trim() !== quote){
         resultEl.textContent = "You typed incorrect sentense";
     }
 })
@@ -60,3 +60,12 @@ resetBtnEl.addEventListener("click", function(event) {
     });
 })
 
+quoteInputEl.addEventListener("keydown", function(event) {
+    if(event.key === "Enter" && quoteInputEl.value.trim() === quote){
+        clearInterval(uniqueId);
+        resultEl.textContent = "You typed in " + count_timer + " seconds";
+    }
+    else if(quoteInputEl.value.trim() !== quote){
+        resultEl.textContent = "You typed incorrect sentense";
+    }
+})
